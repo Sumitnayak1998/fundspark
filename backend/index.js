@@ -9,7 +9,7 @@ dotenv.config();
 
 const app = express();
 app.use(express.json());
-const allowedOrigins = ["http://localhost:3000"];
+const allowedOrigins = ["http://localhost:3000", process.env.CLIENT_URL].filter(Boolean);
 
 app.use(
   cors({
@@ -35,8 +35,9 @@ app.get("/", (req, res) => {
   res.send("Hello from Fund Bux backend");
 });
 
-app.listen(4000, () => {
-  console.log("Server running on Port: 4000");
+const PORT = process.env.PORT || 4000;
+app.listen(PORT, () => {
+  console.log(`Server running on Port: ${PORT}`);
 });
 
 app.use((err, req, res, next) => {
